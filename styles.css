@@ -509,6 +509,7 @@ hr {
 
   .grid-elem {
     flex-direction: row;
+    max-width: 768px;
   }
 
   .movie-img {

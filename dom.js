@@ -23,7 +23,8 @@ export function createMovie(movie) {
     circleColorStyle = `conic-gradient(var(--color-green) 67%, var(--color-dark-green) ${score}%)`;
   }
 
-  movieDiv.innerHTML = `
+  if(movie.poster_path){
+    movieDiv.innerHTML = `
     <img class="movie-img" src="https://image.tmdb.org/t/p/w500${
       movie.poster_path
     }" alt="${movie.title}" />
@@ -39,6 +40,22 @@ export function createMovie(movie) {
       <p class="description">${movie.overview}</p>
     </div>
   `;
+  } else {
+    movieDiv.innerHTML = `
+    <img class="movie-img" src="image/default-img.svg" alt="${movie.title}" />
+    <img class="bullets" src="image/bullets.svg" alt="bullets.svg">
+    <div class="movie-info">
+        <div class="outer-circle">
+            <div class="circle-color" style="background: ${circleColorStyle};">
+                <div class="inner-circle">${score}<span class="percentage">%</span></div>
+            </div>
+        </div>
+      <p class="movie-title">${movie.title}</p>
+      <p class="release-date">${formatDate(movie.release_date)}</p>
+      <p class="description">${movie.overview}</p>
+    </div>
+  `;
+  }
 
   movieGrid.appendChild(movieDiv);
 }
